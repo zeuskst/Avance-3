@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoPro - Sistema de Gestión de Talleres</title>
+    <link rel="stylesheet" href="css/styles.css">
+   
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+   
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-car-side"></i>
+                <span>AutoPro</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+                <li><a href="#servicios" class="nav-link">Servicios</a></li>
+                <li><a href="#caracteristicas" class="nav-link">Características</a></li>
+                <li><a href="#estadisticas" class="nav-link">Dashboard</a></li>
+                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+            </ul>
+            <button class="btn-login" onclick="mostrarLogin()">
+                <i class="fas fa-sign-in-alt"></i> Acceder
+            </button>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+   
+    <section class="hero" id="inicio">
+        <div class="hero-particles"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    Gestión Inteligente para tu
+                    <span class="gradient-text">Taller Mecánico</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Automatiza tu negocio, gestiona múltiples sucursales, controla inventario en tiempo real 
+                    y lleva tu taller al siguiente nivel con tecnología de punta.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="mostrarLogin()">
+                        <i class="fas fa-rocket"></i> Comenzar Ahora
+                    </button>
+                    <button class="btn btn-secondary" onclick="mostrarDemo()">
+                        <i class="fas fa-play"></i> Ver Demo
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-building"></i>
+                        <div>
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Talleres Activos</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <span class="stat-number">2,500+</span>
+                            <span class="stat-label">Usuarios</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-star"></i>
+                        <div>
+                            <span class="stat-number">4.9/5</span>
+                            <span class="stat-label">Calificación</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="floating-card card-1">
+                    <i class="fas fa-wrench"></i>
+                    <div>
+                        <strong>Órdenes de Trabajo</strong>
+                        <p>Gestión completa</p>
+                    </div>
+                </div>
+                <div class="floating-card card-2">
+                    <i class="fas fa-chart-line"></i>
+                    <div>
+                        <strong>+35% Eficiencia</strong>
+                        <p>En promedio</p>
+                    </div>
+                </div>
+                <div class="floating-card card-3">
+                    <i class="fas fa-boxes"></i>
+                    <div>
+                        <strong>Inventario</strong>
+                        <p>Control en tiempo real</p>
+                    </div>
+                </div>
+                <div class="hero-mockup">
+                    <i class="fas fa-desktop"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <section class="servicios" id="servicios">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Soluciones Completas</span>
+                <h2 class="section-title">Todo lo que necesitas en un solo lugar</h2>
+                <p class="section-subtitle">Módulos diseñados específicamente para talleres mecánicos multi-sucursal</p>
+            </div>
+            <div class="servicios-grid">
+                <div class="servicio-card">
+                    <div class="servicio-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3>Órdenes de Trabajo</h3>
+                    <p>Gestiona desde la recepción hasta la entrega. Control total del flujo de trabajo.</p>
+                    <ul class="servicio-features">
+                        <li><i class="fas fa-check"></i> Estados personalizables</li>
+                        <li><i class="fas fa-check"></i> Asignación de mecánicos</li>
+                        <li><i class="fas fa-check"></i> Historial completo</li>
+                    </ul>
+                </div>
+                <div class="servicio-card featured">
+                    <div class="featured-badge">Popular</div>
+                    <div class="servicio-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3>Multi-Sucursal</h3>
+                    <p>Administra múltiples talleres desde un solo panel. Centraliza y controla.</p>
+                    <ul class="servicio-features">
+                        <li><i class="fas fa-check"></i> Inventario por sucursal</li>
+                        <li><i class="fas fa-check"></i> Traspasos automáticos</li>
+                        <li><i class="fas fa-check"></i> Reportes consolidados</li>
+                    </ul>
+                </div>
+                <div class="servicio-card">
+                    <div class="servicio-icon">
+                        <i class="fas fa-boxes"></i>
+                    </div>
+                    <h3>Inventario Inteligente</h3>
+                    <p>Control de stock en tiempo real con alertas automáticas.</p>
+                    <ul class="servicio-features">
+                        <li><i class="fas fa-check"></i> Alertas de stock bajo</li>
+                        <li><i class="fas fa-check"></i> Trazabilidad completa</li>
+                        <li><i class="fas fa-check"></i> Valorización de inventario</li>
+                    </ul>
+                </div>
+                <div class="servicio-card">
+                    <div class="servicio-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Gestión de Clientes</h3>
+                    <p>Base de datos completa con historial de servicios y vehículos.</p>
+                    <ul class="servicio-features">
+                        <li><i class="fas fa-check"></i> Historial de servicios</li>
+                        <li><i class="fas fa-check"></i> Recordatorios automáticos</li>
+                        <li><i class="fas fa-check"></i> Portal del cliente</li>
+                    </ul>
+                </div>
+                <div class="servicio-card">
+                    <div class="servicio-icon">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <h3>Facturación Electrónica</h3>
+                    <p>Genera facturas al instante con cálculos automáticos de IVA.</p>
+                    <ul class="servicio-features">
+                        <li><i class="fas fa-check"></i> Factura electrónica (CFDi)</li>
+                        <li><i class="fas fa-check"></i> Pagos parciales</li>
+                        <li><i class="fas fa-check"></i> Control de cobranza</li>
+                    </ul>
+                </div>
+                <div class="servicio-card">
+                    <div class="servicio-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Reportes y Analytics</h3>
+                    <p>Dashboard con métricas clave y reportes en tiempo real.</p>
+                    <ul class="servicio-features">
+                        <li><i class="fas fa-check"></i> KPIs en tiempo real</li>
+                        <li><i class="fas fa-check"></i> Reportes personalizables</li>
+                        <li><i class="fas fa-check"></i> Exportación a Excel</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+    <section class="caracteristicas" id="caracteristicas">
+        <div class="container">
+            <div class="caracteristicas-content">
+                <div class="caracteristicas-text">
+                    <span class="section-badge">¿Por qué AutoPro?</span>
+                    <h2 class="section-title">Características que marcan la diferencia</h2>
+                    <div class="caracteristica-item">
+                        <div class="caracteristica-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="caracteristica-info">
+                            <h3>Rápido y Eficiente</h3>
+                            <p>Reduce el tiempo de registro de órdenes en un 70%. Interfaz intuitiva y fluida.</p>
+                        </div>
+                    </div>
+                    <div class="caracteristica-item">
+                        <div class="caracteristica-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="caracteristica-info">
+                            <h3>Seguro y Confiable</h3>
+                            <p>Encriptación de datos, backups automáticos y control de acceso por roles.</p>
+                        </div>
+                    </div>
+                    <div class="caracteristica-item">
+                        <div class="caracteristica-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="caracteristica-info">
+                            <h3>100% Responsive</h3>
+                            <p>Accede desde cualquier dispositivo: PC, tablet o smartphone.</p>
+                        </div>
+                    </div>
+                    <div class="caracteristica-item">
+                        <div class="caracteristica-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <div class="caracteristica-info">
+                            <h3>Soporte 24/7</h3>
+                            <p>Equipo de soporte técnico disponible cuando lo necesites.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="caracteristicas-visual">
+                    <div class="visual-card">
+                        <div class="visual-header">
+                            <div class="visual-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                        <div class="visual-content">
+                            <div class="metric-card">
+                                <i class="fas fa-clock"></i>
+                                <span class="metric-value">-70%</span>
+                                <span class="metric-label">Tiempo de registro</span>
+                            </div>
+                            <div class="metric-card">
+                                <i class="fas fa-dollar-sign"></i>
+                                <span class="metric-value">+45%</span>
+                                <span class="metric-label">Ingresos</span>
+                            </div>
+                            <div class="metric-card">
+                                <i class="fas fa-smile"></i>
+                                <span class="metric-value">98%</span>
+                                <span class="metric-label">Satisfacción</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="dashboard-preview" id="estadisticas">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Vista Previa</span>
+                <h2 class="section-title">Dashboard en Tiempo Real</h2>
+                <p class="section-subtitle">Visualiza toda la información importante de un vistazo</p>
+            </div>
+            <div class="dashboard-mockup">
+                <div class="dashboard-sidebar">
+                    <div class="sidebar-item active">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </div>
+                    <div class="sidebar-item">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Órdenes</span>
+                    </div>
+                    <div class="sidebar-item">
+                        <i class="fas fa-users"></i>
+                        <span>Clientes</span>
+                    </div>
+                    <div class="sidebar-item">
+                        <i class="fas fa-boxes"></i>
+                        <span>Inventario</span>
+                    </div>
+                    <div class="sidebar-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Reportes</span>
+                    </div>
+                </div>
+                <div class="dashboard-content">
+                    <div class="dashboard-cards">
+                        <div class="dash-card blue">
+                            <i class="fas fa-clipboard-list"></i>
+                            <div class="dash-info">
+                                <span class="dash-label">Órdenes Activas</span>
+                                <span class="dash-number">24</span>
+                            </div>
+                        </div>
+                        <div class="dash-card green">
+                            <i class="fas fa-dollar-sign"></i>
+                            <div class="dash-info">
+                                <span class="dash-label">Ventas del Mes</span>
+                                <span class="dash-number">$85,420</span>
+                            </div>
+                        </div>
+                        <div class="dash-card orange">
+                            <i class="fas fa-users"></i>
+                            <div class="dash-info">
+                                <span class="dash-label">Clientes Nuevos</span>
+                                <span class="dash-number">12</span>
+                            </div>
+                        </div>
+                        <div class="dash-card purple">
+                            <i class="fas fa-chart-line"></i>
+                            <div class="dash-info">
+                                <span class="dash-label">Crecimiento</span>
+                                <span class="dash-number">+18%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-chart">
+                        <div class="chart-header">
+                            <h3>Ventas Mensuales</h3>
+                        </div>
+                        <div class="chart-bars">
+                            <div class="bar" style="height: 60%"><span>Ene</span></div>
+                            <div class="bar" style="height: 75%"><span>Feb</span></div>
+                            <div class="bar" style="height: 85%"><span>Mar</span></div>
+                            <div class="bar" style="height: 70%"><span>Abr</span></div>
+                            <div class="bar" style="height: 90%"><span>May</span></div>
+                            <div class="bar" style="height: 95%"><span>Jun</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+    <section class="testimonios">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Testimonios</span>
+                <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+            </div>
+            <div class="testimonios-grid">
+                <div class="testimonio-card">
+                    <div class="testimonio-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonio-text">
+                        "AutoPro transformó completamente nuestro taller. Ahora gestionamos 3 sucursales 
+                        sin problemas y nuestros clientes están más satisfechos que nunca."
+                    </p>
+                    <div class="testimonio-autor">
+                        <div class="autor-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="autor-info">
+                            <strong>Carlos Méndez</strong>
+                            <span>Gerente General - AutoServicio Premium</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonio-card">
+                    <div class="testimonio-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonio-text">
+                        "El control de inventario es excepcional. Las alertas automáticas nos han ahorrado 
+                        miles de dólares en compras innecesarias."
+                    </p>
+                    <div class="testimonio-autor">
+                        <div class="autor-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="autor-info">
+                            <strong>Ana Rodríguez</strong>
+                            <span>Propietaria - Taller Rodriguez & Hijos</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonio-card">
+                    <div class="testimonio-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonio-text">
+                        "La mejor inversión que hemos hecho. El ROI fue positivo en menos de 3 meses. 
+                        ¡Totalmente recomendado!"
+                    </p>
+                    <div class="testimonio-autor">
+                        <div class="autor-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="autor-info">
+                            <strong>Miguel Torres</strong>
+                            <span>Director - MegaTaller Express</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>¿Listo para llevar tu taller al siguiente nivel?</h2>
+                <p>Únete a más de 50 talleres que ya confían en AutoPro</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary btn-large" onclick="mostrarLogin()">
+                        <i class="fas fa-rocket"></i> Comenzar Prueba Gratuita
+                    </button>
+                    <button class="btn btn-outline btn-large" onclick="location.href='#contacto'">
+                        <i class="fas fa-phone"></i> Agendar Demo
+                    </button>
+                </div>
+                <p class="cta-note">
+                    <i class="fas fa-check-circle"></i> Sin tarjeta de crédito • 
+                    <i class="fas fa-check-circle"></i> Configuración en 5 minutos • 
+                    <i class="fas fa-check-circle"></i> Soporte incluido
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="footer-brand">
+                        <i class="fas fa-car-side"></i>
+                        <span>AutoPro</span>
+                    </div>
+                    <p>La solución completa para la gestión de talleres mecánicos multi-sucursal.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Producto</h3>
+                    <ul>
+                        <li><a href="#caracteristicas">Características</a></li>
+                        <li><a href="#servicios">Módulos</a></li>
+                        <li><a href="#">Precios</a></li>
+                        <li><a href="#">Integraciones</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Soporte</h3>
+                    <ul>
+                        <li><a href="#">Centro de Ayuda</a></li>
+                        <li><a href="#">Documentación</a></li>
+                        <li><a href="#">Tutoriales</a></li>
+                        <li><a href="#">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contacto</h3>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone"></i> +52 961 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@autopro.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Tuxtla Gutiérrez, Chiapas</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AutoPro. Todos los derechos reservados.</p>
+                <div class="footer-links">
+                    <a href="#">Términos de Servicio</a>
+                    <a href="#">Política de Privacidad</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+  
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="cerrarLogin()">&times;</button>
+            <div class="modal-header">
+                <i class="fas fa-car-side"></i>
+                <h2>Acceder a AutoPro</h2>
+                <p>Ingresa tus credenciales para continuar</p>
+            </div>
+            <form class="login-form">
+                <div class="form-group">
+                    <label>Usuario</label>
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" placeholder="Ingresa tu usuario" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" placeholder="Ingresa tu contraseña" required>
+                    </div>
+                </div>
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox">
+                        <span>Recordarme</span>
+                    </label>
+                    <a href="#">¿Olvidaste tu contraseña?</a>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                </button>
+                <p class="form-footer">
+                    ¿No tienes cuenta? <a href="#">Regístrate gratis</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main_auth.js"></script>
+</body>
+</html>

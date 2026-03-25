@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SuperAdmin | AutoPro</title>
+    <link rel="stylesheet" href="css/dashboard-admin.css">
+    <link rel="stylesheet" href="css/modulos.css">
+    <link rel="stylesheet" href="css/ordenes.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-car-side"></i>
+                <span>AutoPro</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div class="user-info">
+            <div class="user-avatar">
+                <i class="fas fa-user-shield"></i>
+            </div>
+            <div class="user-details">
+                <h3 id="userName">SuperAdmin</h3>
+                <span class="user-role">Administrador Total</span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="dashboard"><i class="fas fa-home"></i><span>Dashboard</span></a>
+            <a href="#" class="nav-item" data-page="sucursales"><i class="fas fa-building"></i><span>Sucursales</span></a>
+            <a href="#" class="nav-item" data-page="ordenes"><i class="fas fa-clipboard-list"></i><span>Órdenes de Trabajo</span></a>
+            <a href="#" class="nav-item" data-page="clientes"><i class="fas fa-users"></i><span>Clientes</span></a>
+            <a href="#" class="nav-item" data-page="vehiculos"><i class="fas fa-car"></i><span>Vehículos</span></a>
+            <a href="#" class="nav-item" data-page="empleados"><i class="fas fa-user-tie"></i><span>Empleados</span></a>
+            <a href="#" class="nav-item" data-page="usuarios"><i class="fas fa-user-cog"></i><span>Usuarios</span></a>
+            <a href="#" class="nav-item" data-page="inventario"><i class="fas fa-boxes"></i><span>Inventario</span></a>
+            <a href="#" class="nav-item" data-page="servicios"><i class="fas fa-tools"></i><span>Servicios</span></a>
+            <a href="#" class="nav-item" data-page="productos"><i class="fas fa-box-open"></i><span>Productos</span></a>
+            <a href="#" class="nav-item" data-page="reportes"><i class="fas fa-chart-bar"></i><span>Reportes</span></a>
+            <a href="#" class="nav-item" data-page="configuracion"><i class="fas fa-cog"></i><span>Configuración</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="#" class="nav-item" onclick="cerrarSesion(); return false;"><i class="fas fa-sign-out-alt"></i><span>Cerrar Sesión</span></a>
+        </div>
+    </div>
+    <div class="main-content">
+        <div class="topbar">
+            <div class="topbar-left">
+                <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+                <h1 class="page-title">Dashboard</h1>
+            </div>
+            <div class="topbar-right">
+                <div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Buscar..."></div>
+                <button class="notification-btn"><i class="fas fa-bell"></i><span class="notification-badge">3</span></button>
+                <div class="user-menu">
+                    <img src="https://ui-avatars.com/api/?name=Super+Admin&background=6366f1&color=fff" alt="Avatar">
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+        <div class="content-wrapper" id="contentWrapper">
+            <div class="page-content" id="page-dashboard">
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-icon blue"><i class="fas fa-clipboard-list"></i></div><div class="stat-details"><span class="stat-label">Órdenes Activas</span><h3 class="stat-value" id="ordenesActivas">0</h3><span class="stat-change positive"><i class="fas fa-arrow-up"></i> +12%</span></div></div>
+                    <div class="stat-card"><div class="stat-icon green"><i class="fas fa-dollar-sign"></i></div><div class="stat-details"><span class="stat-label">Ventas del Mes</span><h3 class="stat-value" id="ventasMes">$0</h3><span class="stat-change positive"><i class="fas fa-arrow-up"></i> +23%</span></div></div>
+                    <div class="stat-card"><div class="stat-icon orange"><i class="fas fa-users"></i></div><div class="stat-details"><span class="stat-label">Clientes Totales</span><h3 class="stat-value" id="totalClientes">0</h3><span class="stat-change positive"><i class="fas fa-arrow-up"></i> +8%</span></div></div>
+                    <div class="stat-card"><div class="stat-icon purple"><i class="fas fa-building"></i></div><div class="stat-details"><span class="stat-label">Sucursales</span><h3 class="stat-value" id="totalSucursales">0</h3><span class="stat-change neutral"><i class="fas fa-minus"></i> 0%</span></div></div>
+                </div>
+                <div class="charts-row">
+                    <div class="chart-card"><div class="card-header"><h3>Ventas Mensuales</h3><div class="card-actions"><select class="filter-select"><option>2024</option><option>2023</option></select></div></div><div class="chart-container"><canvas id="ventasChart"></canvas></div></div>
+                    <div class="chart-card"><div class="card-header"><h3>Órdenes por Estado</h3></div><div class="chart-container"><canvas id="estadosChart"></canvas></div></div>
+                </div>
+                <div class="activity-row">
+                    <div class="activity-card"><div class="card-header"><h3>Actividad Reciente</h3><a href="#" class="view-all">Ver todo</a></div><div class="activity-list" id="activityList"></div></div>
+                    <div class="quick-stats-card"><div class="card-header"><h3>Estadísticas Rápidas</h3></div><div class="quick-stats"><div class="quick-stat-item"><span class="quick-stat-label">Órdenes Hoy</span><span class="quick-stat-value" id="ordenesHoy">0</span></div><div class="quick-stat-item"><span class="quick-stat-label">Ingresos Hoy</span><span class="quick-stat-value" id="ingresosHoy">$0</span></div><div class="quick-stat-item"><span class="quick-stat-label">Clientes Nuevos</span><span class="quick-stat-value" id="clientesNuevos">0</span></div><div class="quick-stat-item"><span class="quick-stat-label">Productos Bajo Stock</span><span class="quick-stat-value alert" id="productosBajos">0</span></div></div></div>
+                </div>
+                <div class="table-card"><div class="card-header"><h3>Top Sucursales por Ventas</h3><button class="btn-primary"><i class="fas fa-download"></i> Exportar</button></div><div class="table-responsive"><table class="data-table"><thead><tr><th>Sucursal</th><th>Ciudad</th><th>Órdenes</th><th>Ventas</th><th>Crecimiento</th></tr></thead><tbody id="topSucursales"></tbody></table></div></div>
+            </div>
+            <div class="page-content" id="page-sucursales" style="display: none;"><div class="module-header"><div><h2>Gestión de Sucursales</h2><p class="module-subtitle">Administra todas las sucursales del sistema</p></div><button class="btn-primary" onclick="modalNuevaSucursal()"><i class="fas fa-plus"></i> Nueva Sucursal</button></div><div class="filters-card"><div class="filter-group"><input type="text" class="filter-input" id="searchSucursal" placeholder="Buscar por nombre o código..."><select class="filter-select" id="filterEstadoSucursal"><option value="">Todos los estados</option><option value="1">Activas</option><option value="0">Inactivas</option></select><select class="filter-select" id="filterMatriz"><option value="">Todas</option><option value="1">Solo Matriz</option><option value="0">Solo Sucursales</option></select><button class="btn-secondary" onclick="filtrarSucursales()"><i class="fas fa-search"></i> Buscar</button></div></div><div class="table-card"><div class="table-responsive"><table class="data-table"><thead><tr><th>Código</th><th>Nombre Comercial</th><th>Ciudad</th><th>Estado</th><th>Tipo</th><th>Teléfono</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="tablaSucursales"><tr><td colspan="8" class="text-center"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Cargando...</div></td></tr></tbody></table></div></div></div>
+
+<div class="page-content" id="page-ordenes" style="display: none;">
+    <div class="module-header">
+        <div>
+            <h2>Órdenes de Trabajo</h2>
+            <p class="module-subtitle">Gestiona todas las órdenes de trabajo del sistema</p>
+        </div>
+        <button class="btn-primary" onclick="modalNuevaOrden()">
+            <i class="fas fa-plus"></i> Nueva Orden
+        </button>
+    </div>
+
+   
+    <div class="filters-card">
+        <div class="filter-group">
+            <input type="text" class="filter-input" id="searchOrden" placeholder="Buscar por número, cliente o placa...">
+            <select class="filter-select" id="filterSucursalOrden">
+                <option value="">Todas las sucursales</option>
+               
+            </select>
+            <select class="filter-select" id="filterEstadoOrden">
+                <option value="">Todos los estados</option>
+                
+            </select>
+            <input type="date" class="filter-input" id="filterFechaDesde" style="max-width: 180px;">
+            <input type="date" class="filter-input" id="filterFechaHasta" style="max-width: 180px;">
+            <button class="btn-secondary" onclick="filtrarOrdenes()">
+                <i class="fas fa-search"></i> Buscar
+            </button>
+        </div>
+    </div>
+
+  
+    <div class="stats-grid" style="margin-bottom: 1.5rem;">
+        <div class="stat-card-small">
+            <div class="stat-icon-small blue">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div>
+                <span class="stat-label-small">En Proceso</span>
+                <h4 class="stat-value-small" id="ordenesEnProceso">0</h4>
+            </div>
+        </div>
+        <div class="stat-card-small">
+            <div class="stat-icon-small orange">
+                <i class="fas fa-wrench"></i>
+            </div>
+            <div>
+                <span class="stat-label-small">En Reparación</span>
+                <h4 class="stat-value-small" id="ordenesReparacion">0</h4>
+            </div>
+        </div>
+        <div class="stat-card-small">
+            <div class="stat-icon-small green">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div>
+                <span class="stat-label-small">Completadas Hoy</span>
+                <h4 class="stat-value-small" id="ordenesCompletadas">0</h4>
+            </div>
+        </div>
+        <div class="stat-card-small">
+            <div class="stat-icon-small red">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div>
+                <span class="stat-label-small">Retrasadas</span>
+                <h4 class="stat-value-small" id="ordenesRetrasadas">0</h4>
+            </div>
+        </div>
+    </div>
+
+   
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Número Orden</th>
+                        <th>Cliente</th>
+                        <th>Vehículo</th>
+                        <th>Fecha Ingreso</th>
+                        <th>Fecha Estimada</th>
+                        <th>Estado</th>
+                        <th>Mecánico</th>
+                        <th>Total</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaOrdenes">
+                    <tr>
+                        <td colspan="9" class="text-center">
+                            <div class="loading-spinner">
+                                <i class="fas fa-spinner fa-spin"></i> Cargando...
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="modal modal-large" id="modalOrden">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalOrdenTitle">Nueva Orden de Trabajo</h3>
+                <button class="modal-close" onclick="cerrarModalOrden()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="formOrden" onsubmit="guardarOrden(event)">
+                    <input type="hidden" id="ordenId">
+                    
+                   
+                    <div class="form-section" id="seccionDatosGenerales">
+                        <h4 class="form-section-title">
+                            <i class="fas fa-info-circle"></i> Datos Generales
+                        </h4>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Sucursal *</label>
+                                <select id="ordenSucursal" class="form-control" required>
+                                    <option value="">Seleccione...</option>
+                                 
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Fecha de Ingreso *</label>
+                                <input type="datetime-local" id="ordenFechaIngreso" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Cliente *</label>
+                                <div class="input-group-search">
+                                    <select id="ordenCliente" class="form-control" required onchange="cargarVehiculosCliente()">
+                                        <option value="">Seleccione o busque un cliente...</option>
+                                    
+                                    </select>
+                                    <button type="button" class="btn-icon-search" onclick="buscarCliente()">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Vehículo *</label>
+                                <select id="ordenVehiculo" class="form-control" required onchange="cargarDatosVehiculo()">
+                                    <option value="">Primero seleccione un cliente...</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="vehicle-info" id="vehicleInfo" style="display: none;">
+                            <div class="info-card">
+                                <i class="fas fa-car"></i>
+                                <div>
+                                    <strong id="vehiculoMarca">-</strong>
+                                    <p>Año: <span id="vehiculoAnio">-</span> | Color: <span id="vehiculoColor">-</span></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Kilometraje Actual *</label>
+                            <input type="number" id="ordenKilometraje" class="form-control" required min="0" step="0.01">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Descripción del Problema *</label>
+                            <textarea id="ordenDescripcion" class="form-control" rows="3" required placeholder="Describa el problema que reporta el cliente..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Diagnóstico Inicial</label>
+                            <textarea id="ordenDiagnostico" class="form-control" rows="3" placeholder="Diagnóstico del asesor o mecánico..."></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Asesor Asignado</label>
+                                <select id="ordenAsesor" class="form-control">
+                                    <option value="">Sin asignar</option>
+                                    
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Mecánico Asignado</label>
+                                <select id="ordenMecanico" class="form-control">
+                                    <option value="">Sin asignar</option>
+                              
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Fecha Estimada de Entrega</label>
+                                <input type="datetime-local" id="ordenFechaEstimada" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Estado Inicial *</label>
+                                <select id="ordenEstado" class="form-control" required>
+                                    <option value="">Seleccione...</option>
+                                   
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" onclick="cerrarModalOrden()">
+                                Cancelar
+                            </button>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-save"></i> Crear Orden
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal modal-large" id="modalDetalleOrden">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h3 id="detalleOrdenNumero">Orden #</h3>
+                    <span class="badge" id="detalleOrdenEstadoBadge">-</span>
+                </div>
+                <button class="modal-close" onclick="cerrarModalDetalle()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="cambiarTab('info')">
+                        <i class="fas fa-info-circle"></i> Información
+                    </button>
+                    <button class="tab-btn" onclick="cambiarTab('servicios')">
+                        <i class="fas fa-tools"></i> Servicios
+                    </button>
+                    <button class="tab-btn" onclick="cambiarTab('productos')">
+                        <i class="fas fa-box"></i> Repuestos
+                    </button>
+                    <button class="tab-btn" onclick="cambiarTab('historial')">
+                        <i class="fas fa-history"></i> Historial
+                    </button>
+                </div>
+
+                <div class="tab-content active" id="tab-info">
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <label>Cliente</label>
+                            <p id="detalleCliente">-</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Teléfono</label>
+                            <p id="detalleTelefono">-</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Vehículo</label>
+                            <p id="detalleVehiculo">-</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Placa</label>
+                            <p id="detallePlaca">-</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Sucursal</label>
+                            <p id="detalleSucursal">-</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Fecha Ingreso</label>
+                            <p id="detalleFechaIngreso">-</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Mecánico</label>
+                            <p id="detalleMecanico">-</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Asesor</label>
+                            <p id="detalleAsesor">-</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h4>Descripción del Problema</h4>
+                        <p id="detalleDescripcion" class="detail-text">-</p>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h4>Diagnóstico</h4>
+                        <p id="detalleDiagnostico" class="detail-text">-</p>
+                    </div>
+
+                    <div class="detail-costs">
+                        <div class="cost-item">
+                            <span>Servicios:</span>
+                            <strong id="detalleCostoServicios">$0.00</strong>
+                        </div>
+                        <div class="cost-item">
+                            <span>Repuestos:</span>
+                            <strong id="detalleCostoRepuestos">$0.00</strong>
+                        </div>
+                        <div class="cost-item total">
+                            <span>Total Estimado:</span>
+                            <strong id="detalleCostoTotal">$0.00</strong>
+                        </div>
+                    </div>
+                </div>
+
+               
+                <div class="tab-content" id="tab-servicios" style="display: none;">
+                    <button class="btn-primary btn-sm" onclick="agregarServicio()">
+                        <i class="fas fa-plus"></i> Agregar Servicio
+                    </button>
+                    <table class="data-table" style="margin-top: 1rem;">
+                        <thead>
+                            <tr>
+                                <th>Servicio</th>
+                                <th>Cantidad</th>
+                                <th>Precio Unit.</th>
+                                <th>Subtotal</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaServicios">
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">
+                                    No hay servicios agregados
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                
+                <div class="tab-content" id="tab-productos" style="display: none;">
+                    <button class="btn-primary btn-sm" onclick="agregarProducto()">
+                        <i class="fas fa-plus"></i> Agregar Repuesto
+                    </button>
+                    <table class="data-table" style="margin-top: 1rem;">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Cantidad</th>
+                                <th>Precio Unit.</th>
+                                <th>Subtotal</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaProductos">
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">
+                                    No hay repuestos agregados
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            
+                <div class="tab-content" id="tab-historial" style="display: none;">
+                    <div class="timeline" id="timelineHistorial">
+                      
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn-secondary" onclick="cambiarEstadoOrden()">
+                        <i class="fas fa-exchange-alt"></i> Cambiar Estado
+                    </button>
+                    <button class="btn-primary" onclick="imprimirOrden()">
+                        <i class="fas fa-print"></i> Imprimir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="page-content" id="page-clientes" style="display: none;">
+    <div class="module-header">
+        <div>
+            <h2>Gestión de Clientes</h2>
+            <p class="module-subtitle">Administra todos los clientes del sistema</p>
+        </div>
+        <button class="btn-primary" onclick="modalNuevoCliente()">
+            <i class="fas fa-plus"></i> Nuevo Cliente
+        </button>
+    </div>
+
+   
+    <div class="filters-card">
+        <div class="filter-group">
+            <input type="text" class="filter-input" id="searchCliente" placeholder="Buscar por nombre, documento o teléfono...">
+            <select class="filter-select" id="filterSucursalCliente">
+                <option value="">Todas las sucursales</option>
+                
+            </select>
+            <button class="btn-secondary" onclick="filtrarClientes()">
+                <i class="fas fa-search"></i> Buscar
+            </button>
+            <button class="btn-secondary" onclick="limpiarFiltrosClientes()">
+                <i class="fas fa-times"></i> Limpiar
+            </button>
+        </div>
+    </div>
+
+    <div class="stats-grid" style="margin-bottom: 1.5rem;">
+        <div class="stat-card-small">
+            <div class="stat-icon-small blue">
+                <i class="fas fa-users"></i>
+            </div>
+            <div>
+                <span class="stat-label-small">Total Clientes</span>
+                <h4 class="stat-value-small" id="totalClientesCount">0</h4>
+            </div>
+        </div>
+        <div class="stat-card-small">
+            <div class="stat-icon-small green">
+                <i class="fas fa-user-plus"></i>
+            </div>
+            <div>
+                <span class="stat-label-small">Nuevos (Este Mes)</span>
+                <h4 class="stat-value-small" id="clientesNuevosMes">0</h4>
+            </div>
+        </div>
+        <div class="stat-card-small">
+            <div class="stat-icon-small orange">
+                <i class="fas fa-car"></i>
+            </div>
+            <div>
+                <span class="stat-label-small">Con Vehículos</span>
+                <h4 class="stat-value-small" id="clientesConVehiculos">0</h4>
+            </div>
+        </div>
+        <div class="stat-card-small">
+            <div class="stat-icon-small purple">
+                <i class="fas fa-star"></i>
+            </div>
+            <div>
+                <span class="stat-label-small">Clientes VIP</span>
+                <h4 class="stat-value-small" id="clientesVIP">0</h4>
+            </div>
+        </div>
+    </div>
+
+ 
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Número Cliente</th>
+                        <th>Nombre Completo</th>
+                        <th>Documento</th>
+                        <th>Teléfono</th>
+                        <th>Email</th>
+                        <th>Ciudad</th>
+                        <th>Vehículos</th>
+                        <th>Sucursal</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaClientes">
+                    <tr>
+                        <td colspan="9" class="text-center">
+                            <div class="loading-spinner">
+                                <i class="fas fa-spinner fa-spin"></i> Cargando...
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal modal-large" id="modalCliente">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalClienteTitle">Nuevo Cliente</h3>
+                <button class="modal-close" onclick="cerrarModalCliente()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="formCliente" onsubmit="guardarCliente(event)">
+                    <input type="hidden" id="clienteId">
+                    
+                  
+                    <div class="form-section">
+                        <h4 class="form-section-title">
+                            <i class="fas fa-user"></i> Información General
+                        </h4>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Número de Cliente *</label>
+                                <input type="text" id="clienteNumero" class="form-control" required maxlength="20" placeholder="CLI-0001">
+                            </div>
+                            <div class="form-group">
+                                <label>Sucursal de Registro *</label>
+                                <select id="clienteSucursal" class="form-control" required>
+                                    <option value="">Seleccione...</option>
+                                    <!-- Se llenará dinámicamente -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Tipo de Documento *</label>
+                                <select id="clienteTipoDoc" class="form-control" required>
+                                    <option value="RFC">RFC</option>
+                                    <option value="CURP">CURP</option>
+                                    <option value="INE">INE</option>
+                                    <option value="Pasaporte">Pasaporte</option>
+                                    <option value="Otro">Otro</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Número de Documento *</label>
+                                <input type="text" id="clienteNumDoc" class="form-control" required maxlength="50" placeholder="XAXX010101000">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nombre(s) *</label>
+                                <input type="text" id="clienteNombre" class="form-control" required maxlength="100" placeholder="Juan Carlos">
+                            </div>
+                            <div class="form-group">
+                                <label>Apellido Paterno *</label>
+                                <input type="text" id="clienteApellidoP" class="form-control" required maxlength="100" placeholder="Pérez">
+                            </div>
+                            <div class="form-group">
+                                <label>Apellido Materno</label>
+                                <input type="text" id="clienteApellidoM" class="form-control" maxlength="100" placeholder="García">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Fecha de Nacimiento</label>
+                            <input type="date" id="clienteFechaNac" class="form-control">
+                        </div>
+                    </div>
+
+                    
+                    <div class="form-section">
+                        <h4 class="form-section-title">
+                            <i class="fas fa-phone"></i> Información de Contacto
+                        </h4>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Teléfono Principal *</label>
+                                <input type="tel" id="clienteTelefono" class="form-control" required maxlength="20" placeholder="9611234567">
+                            </div>
+                            <div class="form-group">
+                                <label>Teléfono Alternativo</label>
+                                <input type="tel" id="clienteTelefonoAlt" class="form-control" maxlength="20" placeholder="9619876543">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="clienteEmail" class="form-control" maxlength="100" placeholder="cliente@email.com">
+                        </div>
+                    </div>
+
+                   
+                    <div class="form-section">
+                        <h4 class="form-section-title">
+                            <i class="fas fa-map-marker-alt"></i> Dirección
+                        </h4>
+                        
+                        <div class="form-group">
+                            <label>Dirección Completa</label>
+                            <textarea id="clienteDireccion" class="form-control" rows="2" maxlength="300" placeholder="Calle, Número, Colonia"></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Ciudad</label>
+                                <input type="text" id="clienteCiudad" class="form-control" maxlength="100" placeholder="Tuxtla Gutiérrez">
+                            </div>
+                            <div class="form-group">
+                                <label>Estado</label>
+                                <input type="text" id="clienteEstado" class="form-control" maxlength="100" placeholder="Chiapas">
+                            </div>
+                            <div class="form-group">
+                                <label>Código Postal</label>
+                                <input type="text" id="clienteCP" class="form-control" maxlength="10" placeholder="29000">
+                            </div>
+                        </div>
+                    </div>
+
+                  
+                    <div class="form-section">
+                        <h4 class="form-section-title">
+                            <i class="fas fa-sticky-note"></i> Observaciones
+                        </h4>
+                        
+                        <div class="form-group">
+                            <label>Notas adicionales</label>
+                            <textarea id="clienteObservaciones" class="form-control" rows="3" placeholder="Información adicional sobre el cliente..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn-secondary" onclick="cerrarModalCliente()">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i> <span id="btnGuardarClienteText">Guardar Cliente</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal modal-large" id="modalDetalleCliente">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h3 id="detalleClienteNombre">Cliente</h3>
+                    <span class="badge success" id="detalleClienteNumero">CLI-0001</span>
+                </div>
+                <button class="modal-close" onclick="cerrarModalDetalleCliente()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+               
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="cambiarTabCliente('info')">
+                        <i class="fas fa-info-circle"></i> Información
+                    </button>
+                    <button class="tab-btn" onclick="cambiarTabCliente('vehiculos')">
+                        <i class="fas fa-car"></i> Vehículos
+                    </button>
+                    <button class="tab-btn" onclick="cambiarTabCliente('historial')">
+                        <i class="fas fa-history"></i> Historial
+                    </button>
+                </div>
+
+                
+                <div class="tab-content active" id="tab-cliente-info">
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <label>Número de Cliente</label>
+                            <p id="detalleNumeroCliente">-</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Documento</label>
+                            <p id="detalleDocumento">-</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Fecha de Nacimiento</label>
+                            <p id="detalleFechaNac">-</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Teléfono Principal</label>
+                            <p id="detalleTelefono">-</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Teléfono Alternativo</label>
+                            <p id="detalleTelefonoAlt">-</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Email</label>
+                            <p id="detalleEmail">-</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Dirección</label>
+                            <p id="detalleDireccion">-</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Ciudad, Estado</label>
+                            <p id="detalleCiudadEstado">-</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Sucursal de Registro</label>
+                            <p id="detalleSucursal">-</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Fecha de Registro</label>
+                            <p id="detalleFechaRegistro">-</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section" id="seccionObservaciones" style="display: none;">
+                        <h4>Observaciones</h4>
+                        <p id="detalleObservaciones" class="detail-text">-</p>
+                    </div>
+                </div>
+
+                
+                <div class="tab-content" id="tab-cliente-vehiculos" style="display: none;">
+                    <button class="btn-primary btn-sm" onclick="agregarVehiculoCliente()">
+                        <i class="fas fa-plus"></i> Agregar Vehículo
+                    </button>
+                    <div id="listaVehiculosCliente" style="margin-top: 1rem;">
+                       
+                    </div>
+                </div>
+
+              
+                <div class="tab-content" id="tab-cliente-historial" style="display: none;">
+                    <div class="timeline" id="timelineClienteHistorial">
+                        
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn-secondary" onclick="editarClienteDesdeDetalle()">
+                        <i class="fas fa-edit"></i> Editar Cliente
+                    </button>
+                    <button class="btn-primary" onclick="imprimirFichaCliente()">
+                        <i class="fas fa-print"></i> Imprimir Ficha
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+            <div class="page-content" id="page-vehiculos" style="display: none;"><h2>Gestión de Vehículos</h2><p>Módulo en desarrollo...</p></div>
+            <div class="page-content" id="page-empleados" style="display: none;"><h2>Gestión de Empleados</h2><p>Módulo en desarrollo...</p></div>
+            <div class="page-content" id="page-usuarios" style="display: none;"><h2>Gestión de Usuarios</h2><p>Módulo en desarrollo...</p></div>
+            <div class="page-content" id="page-inventario" style="display: none;"><div class="module-header"><div><h2>Gestión de Inventario</h2><p class="module-subtitle">Control de stock por sucursal</p></div><button class="btn-primary"><i class="fas fa-plus"></i> Agregar Producto</button></div><div class="table-card"><div class="table-responsive"><table class="data-table"><thead><tr><th>Código</th><th>Producto</th><th>Marca</th><th>Sucursal</th><th>Stock</th><th>Nivel</th><th>Acciones</th></tr></thead><tbody id="tablaInventario"><tr><td colspan="7" class="text-center"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Cargando...</div></td></tr></tbody></table></div></div></div>
+            <div class="page-content" id="page-servicios" style="display: none;"><h2>Catálogo de Servicios</h2><p>Módulo en desarrollo...</p></div>
+            <div class="page-content" id="page-productos" style="display: none;"><h2>Catálogo de Productos</h2><p>Módulo en desarrollo...</p></div>
+            <div class="page-content" id="page-reportes" style="display: none;"><h2>Reportes</h2><p>Módulo en desarrollo...</p></div>
+            <div class="page-content" id="page-configuracion" style="display: none;"><h2>Configuración</h2><p>Módulo en desarrollo...</p></div>
+        </div>
+    </div>
+    <div class="modal" id="modalSucursal"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h3 id="modalSucursalTitle">Nueva Sucursal</h3><button class="modal-close" onclick="cerrarModalSucursal()"><i class="fas fa-times"></i></button></div><div class="modal-body"><form id="formSucursal" onsubmit="guardarSucursal(event)"><input type="hidden" id="sucursalId"><div class="form-row"><div class="form-group"><label>Código *</label><input type="text" id="sucursalCodigo" class="form-control" required maxlength="10"></div><div class="form-group"><label>Tipo</label><select id="sucursalEsMatriz" class="form-control"><option value="0">Sucursal</option><option value="1">Matriz</option></select></div></div><div class="form-group"><label>Nombre Comercial *</label><input type="text" id="sucursalNombre" class="form-control" required maxlength="200"></div><div class="form-group"><label>Razón Social *</label><input type="text" id="sucursalRazon" class="form-control" required maxlength="200"></div><div class="form-group"><label>Dirección</label><textarea id="sucursalDireccion" class="form-control" rows="2" maxlength="300"></textarea></div><div class="form-row"><div class="form-group"><label>Ciudad *</label><input type="text" id="sucursalCiudad" class="form-control" required maxlength="100"></div><div class="form-group"><label>Estado *</label><input type="text" id="sucursalEstado" class="form-control" required maxlength="100"></div><div class="form-group"><label>Código Postal</label><input type="text" id="sucursalCP" class="form-control" maxlength="10"></div></div><div class="form-row"><div class="form-group"><label>Teléfono 1 *</label><input type="tel" id="sucursalTelefono1" class="form-control" required maxlength="20"></div><div class="form-group"><label>Teléfono 2</label><input type="tel" id="sucursalTelefono2" class="form-control" maxlength="20"></div></div><div class="form-group"><label>Email</label><input type="email" id="sucursalEmail" class="form-control" maxlength="100"></div><div class="form-group"><label>Horario de Atención</label><input type="text" id="sucursalHorario" class="form-control" placeholder="Ej: Lun-Vie 8AM-6PM" maxlength="200"></div><div class="form-row"><div class="form-group"><label>Fecha de Apertura</label><input type="date" id="sucursalFechaApertura" class="form-control"></div><div class="form-group"><label>Estado</label><select id="sucursalActivo" class="form-control"><option value="1">Activo</option><option value="0">Inactivo</option></select></div></div><div class="modal-footer"><button type="button" class="btn-secondary" onclick="cerrarModalSucursal()">Cancelar</button><button type="submit" class="btn-primary"><i class="fas fa-save"></i> Guardar</button></div></form></div></div></div></div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/dashboard-admin.js"></script>
+    <script src="js/modulos-funciones.js"></script>
+    <script src="js/modulos-ordenes.js"></script>
+</body>
+</html>
